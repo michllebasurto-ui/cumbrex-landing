@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import SectionRenderer from '../../components/SectionRenderer.astro';
+import type { TenantConfig } from '../../lib/types';
+
+interface Props {
+  tenant: TenantConfig;
+}
+
+const { tenant } = Astro.props;
+---
+
+<BaseLayout tenant={tenant} pageTitle="Inicio">
+  <!-- Premium gradient header bar -->
+  <div
+    class="h-1 w-full"
+    style={`background: linear-gradient(90deg, ${tenant.branding.primaryColor}, ${tenant.branding.secondaryColor})`}
+  />
+  <Header tenant={tenant} />
+  <main class="premium-template">
+    <SectionRenderer
+      sections={tenant.sections}
+      primaryColor={tenant.branding.primaryColor}
+      heroVariant="gradient"
+    />
+  </main>
+</BaseLayout>
+
+<style>
+  .premium-template :global(section) {
+    transition: opacity 0.3s ease;
+  }
+
+  /* Subtle animation on features cards */
+  .premium-template :global([data-section="features"] > div > div) {
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

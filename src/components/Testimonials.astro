@@ -1,0 +1,42 @@
+---
+import type { TestimonialsData } from '../lib/types';
+
+interface Props {
+  data: TestimonialsData;
+}
+
+const { data } = Astro.props;
+---
+
+<section class="py-20 bg-gray-50" data-section="testimonials">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2
+      class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-14"
+      data-field="title"
+    >
+      {data.title}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {data.items.map((item) => (
+        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow">
+          <p class="text-gray-700 text-lg leading-relaxed mb-6 italic" data-field="quote">
+            &ldquo;{item.quote}&rdquo;
+          </p>
+          <div class="flex items-center gap-4">
+            {item.avatar ? (
+              <img src={item.avatar} alt={item.name} class="w-12 h-12 rounded-full object-cover" />
+            ) : (
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg">
+                {item.name.charAt(0)}
+              </div>
+            )}
+            <div>
+              <p class="font-semibold text-gray-900" data-field="testimonialName">{item.name}</p>
+              <p class="text-sm text-gray-500" data-field="testimonialRole">{item.role}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

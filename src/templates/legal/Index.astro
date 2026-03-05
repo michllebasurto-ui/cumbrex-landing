@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionRenderer from '../../components/SectionRenderer.astro';
+import type { TenantConfig, NavigationLink } from '../../lib/types';
+
+interface Props {
+  tenant: TenantConfig;
+}
+
+const { tenant } = Astro.props;
+
+// Legal template uses navy & gold palette regardless of tenant branding
+const navyColor = '#0f172a';
+const goldColor = '#b8860b';
+---
+
+<BaseLayout tenant={tenant} pageTitle="Inicio">
+  <!-- Legal Header: dark navy -->
+  <header class="bg-slate-900 text-white sticky top-0 z-50" data-section="header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <span class="text-xl font-bold tracking-wider" style={`color: ${goldColor}`} data-field="name">
+          {tenant.branding.name}
+        </span>
+        <nav class="hidden md:flex items-center gap-6">
+          {tenant.navigation.links.map((link: NavigationLink) => (
+            <a href={link.href} class="text-sm font-medium text-slate-300 hover:text-yellow-400 transition-colors uppercase tracking-wide">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-template">
+    <!-- Dark hero override -->
+    <SectionRenderer
+      sections={tenant.sections}
+      primaryColor={navyColor}
+      heroVariant="dark"
+    />
+  </main>
+</BaseLayout>
+
+<style>
+  .legal-template :global([data-section="hero"]) {
+    background-color: #0f172a;
+  }
+
+  .legal-template :global([data-section="hero"] h1) {
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.02em;
+  }
+
+  .legal-template :global([data-section="hero"] a[data-field="ctaText"]) {
+    background-color: #b8860b;
+    color: #ffffff;
+  }
+
+  .legal-template :global([data-section="features"]) {
+    background-color: #f8f7f4;
+  }
+
+  .legal-template :global([data-section="features"] h2),
+  .legal-template :global([data-section="pricing"] h2),
+  .legal-template :global([data-section="testimonials"] h2) {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #0f172a;
+  }
+
+  .legal-template :global([data-section="cta"]) {
+    background-color: #0f172a !important;
+  }
+
+  .legal-template :global(footer) {
+    background-color: #020617;
+  }
+</style>

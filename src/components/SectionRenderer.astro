@@ -1,0 +1,44 @@
+---
+import type { Section } from '../lib/types';
+import type { HeroData, FeaturesData, TestimonialsData, PricingData, CtaData, FooterData } from '../lib/types';
+import Hero from './Hero.astro';
+import Features from './Features.astro';
+import Testimonials from './Testimonials.astro';
+import Pricing from './Pricing.astro';
+import Cta from './Cta.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  sections: Section[];
+  primaryColor?: string;
+  heroVariant?: 'default' | 'gradient' | 'minimal' | 'dark';
+}
+
+const { sections, primaryColor, heroVariant = 'default' } = Astro.props;
+
+const sorted = [...sections]
+  .filter((s) => s.visible)
+  .sort((a, b) => a.sortOrder - b.sortOrder);
+---
+
+{sorted.map((section) => {
+  if (section.type === 'hero') {
+    return <Hero data={section.data as HeroData} primaryColor={primaryColor} variant={heroVariant} />;
+  }
+  if (section.type === 'features') {
+    return <Features data={section.data as FeaturesData} primaryColor={primaryColor} />;
+  }
+  if (section.type === 'testimonials') {
+    return <Testimonials data={section.data as TestimonialsData} />;
+  }
+  if (section.type === 'pricing') {
+    return <Pricing data={section.data as PricingData} primaryColor={primaryColor} />;
+  }
+  if (section.type === 'cta') {
+    return <Cta data={section.data as CtaData} primaryColor={primaryColor} />;
+  }
+  if (section.type === 'footer') {
+    return <Footer data={section.data as FooterData} />;
+  }
+  return null;
+})}

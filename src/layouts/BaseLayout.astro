@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import type { TenantConfig } from '../lib/types';
+
+interface Props {
+  tenant?: TenantConfig | null;
+  pageTitle?: string;
+  description?: string;
+}
+
+const { tenant, pageTitle = 'Bienvenido', description = '' } = Astro.props;
+
+const siteName = tenant?.branding.name ?? 'Cumbrex';
+const title = tenant ? `${siteName} | ${pageTitle}` : pageTitle;
+const metaDescription = description || (tenant ? `Bienvenido a ${siteName}` : 'Crea tu sitio web profesional en minutos con Cumbrex.');
+const ogImage = tenant?.branding.logoUrl ?? '/favicon.svg';
+const favicon = tenant?.branding.faviconUrl ?? '/favicon.svg';
+const primaryColor = tenant?.branding.primaryColor ?? '#3B82F6';
+const secondaryColor = tenant?.branding.secondaryColor ?? '#1D4ED8';
+
+const jsonLd = tenant
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: siteName,
+      url: Astro.url.origin,
+      logo: ogImage,
+    })
+  : null;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="icon" href={favicon} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:site_name" content={siteName} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- JSON-LD -->
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+
+    <!-- CSS Custom Properties (tenant branding) -->
+    <style define:vars={{ primaryColor, secondaryColor }}>
+      :root {
+        --color-primary: var(--primaryColor);
+        --color-secondary: var(--secondaryColor);
+      }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DefaultTemplate from '../templates/default/Index.astro';
+import PremiumTemplate from '../templates/premium/Index.astro';
+import MinimalTemplate from '../templates/minimal/Index.astro';
+import LegalTemplate from '../templates/legal/Index.astro';
+import type { TenantConfig } from '../lib/types';
+
+const tenant = Astro.locals.tenant as TenantConfig | null;
+const subdomain = Astro.locals.subdomain;
+
+// If a subdomain was requested but no tenant config found → 404
+if (!tenant && subdomain) {
+  return new Response(null, { status: 404 });
+}
+
+const appUrl = import.meta.env.PUBLIC_APP_URL ?? 'http://localhost:5173';
+---
+
+{tenant?.templateId === 'default' && <DefaultTemplate tenant={tenant} />}
+{tenant?.templateId === 'premium' && <PremiumTemplate tenant={tenant} />}
+{tenant?.templateId === 'minimal' && <MinimalTemplate tenant={tenant} />}
+{tenant?.templateId === 'legal' && <LegalTemplate tenant={tenant} />}
+{tenant && !['default','premium','minimal','legal'].includes(tenant.templateId) && <DefaultTemplate tenant={tenant} />}
+
+{!tenant && (
+<BaseLayout pageTitle="Cumbrex — Crea tu sitio web profesional en minutos">
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <span class="text-2xl font-extrabold" style="color: #3B82F6">Cumbrex</span>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="#features" class="text-sm font-medium text-gray-600 hover:text-gray-900">Características</a>
+        <a href="#pricing" class="text-sm font-medium text-gray-600 hover:text-gray-900">Precios</a>
+        <a href={`${appUrl}/login`} class="text-sm font-medium text-gray-600 hover:text-gray-900">Iniciar sesión</a>
+        <a
+          href={`${appUrl}/register`}
+          class="bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full transition-colors"
+        >
+          Crear sitio gratis
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="bg-blue-600 text-white py-24 md:py-36 text-center">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6">
+          Crea tu sitio web profesional en minutos
+        </h1>
+        <p class="text-xl md:text-2xl text-blue-100 mb-10 max-w-3xl mx-auto">
+          Plataforma SaaS multi-tenant para crear landings personalizadas con editor visual, templates y dominio propio.
+        </p>
+        <a
+          href={`${appUrl}/register`}
+          class="inline-block bg-white text-blue-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200"
+        >
+          Crear mi sitio gratis
+        </a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-white" id="features">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-14">
+          Todo lo que necesitas para tu sitio web
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[
+            { icon: '🏢', title: 'Multi-tenant', desc: 'Cada cliente tiene su propio subdominio y configuración independiente.' },
+            { icon: '🎨', title: 'Editor visual', desc: 'Edita textos, colores y secciones en tiempo real con preview instantáneo.' },
+            { icon: '📱', title: 'Templates', desc: 'Elige entre templates professional diseñados para diferentes industrias.' },
+            { icon: '🔌', title: 'Módulos', desc: 'Activa o desactiva secciones como precios, testimonios, formularios y más.' },
+          ].map((f) => (
+            <div class="text-center p-6 rounded-2xl bg-gray-50 hover:shadow-md transition-shadow">
+              <div class="text-4xl mb-4">{f.icon}</div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">{f.title}</h3>
+              <p class="text-gray-600 text-sm">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="py-20 bg-gray-50" id="pricing">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-14">
+          Planes simples y transparentes
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+          {[
+            { name: 'Free', price: 0, desc: 'Para probar', features: ['1 sitio', 'Subdominio cumbrex.lat', 'Templates básicos'], featured: false },
+            { name: 'Starter', price: 19, desc: 'Para emprendedores', features: ['3 sitios', 'Dominio personalizado', 'Todos los templates', 'Soporte email'], featured: false },
+            { name: 'Business', price: 49, desc: 'Para agencias', features: ['10 sitios', 'Editor avanzado', 'Analytics', 'Soporte prioritario', 'API access'], featured: true },
+            { name: 'Enterprise', price: 149, desc: 'Para corporaciones', features: ['Sitios ilimitados', 'White-label', 'SLA 99.9%', 'Manager dedicado', 'Custom features'], featured: false },
+          ].map((plan) => (
+            <div
+              class={`rounded-2xl p-8 flex flex-col gap-6 ${plan.featured ? 'bg-blue-600 text-white shadow-2xl scale-105' : 'bg-white shadow-sm border border-gray-100'}`}
+            >
+              <div>
+                <h3 class={`text-xl font-bold mb-1 ${plan.featured ? 'text-white' : 'text-gray-900'}`}>{plan.name}</h3>
+                <p class={`text-sm ${plan.featured ? 'text-blue-100' : 'text-gray-500'}`}>{plan.desc}</p>
+              </div>
+              <div class="flex items-end gap-1">
+                <span class={`text-4xl font-extrabold ${plan.featured ? 'text-white' : 'text-gray-900'}`}>${plan.price}</span>
+                <span class={`text-sm mb-2 ${plan.featured ? 'text-blue-200' : 'text-gray-400'}`}>/mes</span>
+              </div>
+              <ul class="flex flex-col gap-2">
+                {plan.features.map((f) => (
+                  <li class={`flex items-center gap-2 text-sm ${plan.featured ? 'text-blue-50' : 'text-gray-600'}`}>
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`${appUrl}/register`}
+                class={`text-center py-3 rounded-full font-semibold text-sm transition-colors ${plan.featured ? 'bg-white text-blue-600 hover:bg-blue-50' : 'bg-blue-600 text-white hover:bg-blue-700'}`}
+              >
+                {plan.price === 0 ? 'Empezar gratis' : 'Elegir plan'}
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-blue-600 text-white text-center">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">¿Listo para crear tu sitio?</h2>
+        <p class="text-xl text-blue-100 mb-10">
+          Únete a cientos de empresas que ya usan Cumbrex para crecer online.
+        </p>
+        <a
+          href={`${appUrl}/register`}
+          class="inline-block bg-white text-blue-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200"
+        >
+          Crear mi sitio gratis →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm">© 2026 Cumbrex. Todos los derechos reservados.</p>
+      <nav class="flex items-center gap-6 text-sm">
+        <a href="/privacidad" class="hover:text-white transition-colors">Privacidad</a>
+        <a href="/terminos" class="hover:text-white transition-colors">Términos</a>
+        <a href="mailto:hola@cumbrex.lat" class="hover:text-white transition-colors">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+</BaseLayout>
+)}

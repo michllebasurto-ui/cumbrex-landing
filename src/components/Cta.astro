@@ -1,0 +1,33 @@
+---
+import type { CtaData } from '../lib/types';
+
+interface Props {
+  data: CtaData;
+  primaryColor?: string;
+}
+
+const { data, primaryColor = 'var(--color-primary)' } = Astro.props;
+---
+
+<section
+  class="py-20 text-white text-center"
+  style={`background-color: ${primaryColor}`}
+  data-section="cta"
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4" data-field="title">
+      {data.title}
+    </h2>
+    <p class="text-lg text-white/80 mb-10" data-field="subtitle">
+      {data.subtitle}
+    </p>
+    <a
+      href={data.ctaHref}
+      class="inline-block bg-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200"
+      style={`color: ${primaryColor}`}
+      data-field="ctaText"
+    >
+      {data.ctaText}
+    </a>
+  </div>
+</section>

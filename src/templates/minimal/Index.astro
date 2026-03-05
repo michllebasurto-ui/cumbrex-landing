@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import SectionRenderer from '../../components/SectionRenderer.astro';
+import type { TenantConfig } from '../../lib/types';
+
+interface Props {
+  tenant: TenantConfig;
+}
+
+const { tenant } = Astro.props;
+---
+
+<BaseLayout tenant={tenant} pageTitle="Inicio">
+  <Header tenant={tenant} />
+  <main class="minimal-template">
+    <SectionRenderer
+      sections={tenant.sections}
+      primaryColor={tenant.branding.primaryColor}
+      heroVariant="minimal"
+    />
+  </main>
+</BaseLayout>
+
+<style>
+  /* Minimal: override font to serif, generous spacing */
+  .minimal-template :global(h1),
+  .minimal-template :global(h2) {
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.02em;
+  }
+
+  .minimal-template :global([data-section="features"]) {
+    background-color: #fafafa;
+  }
+
+  .minimal-template :global([data-section="features"] [class*="rounded-2xl"]) {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+  }
+</style>

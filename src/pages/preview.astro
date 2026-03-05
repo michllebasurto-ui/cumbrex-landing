@@ -1,0 +1,26 @@
+---
+import type { TenantConfig, TemplateId } from '../lib/types';
+import PreviewListener from '../components/PreviewListener.astro';
+
+const templates: Record<TemplateId, () => Promise<{ default: unknown }>> = {
+  default: () => import('../templates/default/Index.astro'),
+  premium: () => import('../templates/premium/Index.astro'),
+  minimal: () => import('../templates/minimal/Index.astro'),
+  legal: () => import('../templates/legal/Index.astro'),
+};
+
+const tenant = Astro.locals.tenant as TenantConfig | null;
+
+if (!tenant) {
+  return new Response(null, {
+    status: 404,
+    statusText: 'Tenant not found for preview',
+  });
+}
+
+const templateId: TemplateId = tenant.templateId in templates ? tenant.templateId : 'default';
+const { default: TemplateComponent } = await templates[templateId]();
+---
+
+<TemplateComponent tenant={tenant} />
+<PreviewListener />

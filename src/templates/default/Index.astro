@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import SectionRenderer from '../../components/SectionRenderer.astro';
+import type { TenantConfig } from '../../lib/types';
+
+interface Props {
+  tenant: TenantConfig;
+}
+
+const { tenant } = Astro.props;
+---
+
+<BaseLayout tenant={tenant} pageTitle="Inicio">
+  <Header tenant={tenant} />
+  <main>
+    <SectionRenderer
+      sections={tenant.sections}
+      primaryColor={tenant.branding.primaryColor}
+      heroVariant="default"
+    />
+  </main>
+</BaseLayout>

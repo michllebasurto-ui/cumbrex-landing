@@ -1,0 +1,33 @@
+---
+// No props needed — this component injects a client-side script
+---
+
+<script>
+  // Notify the parent editor that the preview is ready
+  window.parent.postMessage({ type: 'PREVIEW_READY' }, '*');
+
+  window.addEventListener('message', (event) => {
+    const { type, payload } = event.data ?? {};
+
+    if (type === 'UPDATE_COLORS') {
+      const { primary, secondary } = payload ?? {};
+      if (primary) document.documentElement.style.setProperty('--color-primary', primary);
+      if (secondary) document.documentElement.style.setProperty('--color-secondary', secondary);
+    }
+
+    if (type === 'UPDATE_COMPONENT') {
+      const { section, key, value } = payload ?? {};
+      const sectionEl = document.querySelector(`[data-section="${section}"]`);
+      if (!sectionEl) return;
+      const fieldEl = sectionEl.querySelector(`[data-field="${key}"]`);
+      if (fieldEl) fieldEl.textContent = value;
+    }
+
+    if (type === 'TOGGLE_COMPONENT') {
+      const { section, visible } = payload ?? {};
+      const sectionEl = document.querySelector(`[data-section="${section}"]`) as HTMLElement | null;
+      if (!sectionEl) return;
+      sectionEl.style.display = visible === false ? 'none' : '';
+    }
+  });
+</script>

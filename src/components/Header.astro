@@ -1,0 +1,78 @@
+---
+import type { TenantConfig } from '../lib/types';
+
+interface Props {
+  tenant: TenantConfig;
+}
+
+const { tenant } = Astro.props;
+---
+
+<header class="bg-white shadow-sm sticky top-0 z-50" data-section="header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo / Name -->
+      <div class="flex items-center gap-3">
+        {tenant.branding.logoUrl ? (
+          <img
+            src={tenant.branding.logoUrl}
+            alt={tenant.branding.name}
+            class="h-8 w-auto"
+            data-field="logo"
+          />
+        ) : (
+          <span
+            class="text-xl font-bold"
+            style={`color: ${tenant.branding.primaryColor}`}
+            data-field="name"
+          >
+            {tenant.branding.name}
+          </span>
+        )}
+      </div>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex items-center gap-6" data-field="navigation">
+        {tenant.navigation.links.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button
+        id="mobile-menu-toggle"
+        class="md:hidden p-2 rounded-md text-gray-600 hover:text-gray-900"
+        aria-label="Abrir menú"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4">
+      {tenant.navigation.links.map((link) => (
+        <a
+          href={link.href}
+          class="block px-2 py-2 text-sm font-medium text-gray-600 hover:text-gray-900"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>

@@ -1,0 +1,88 @@
+---
+import type { PricingData } from '../lib/types';
+
+interface Props {
+  data: PricingData;
+  primaryColor?: string;
+}
+
+const { data, primaryColor = 'var(--color-primary)' } = Astro.props;
+---
+
+<section class="py-20 bg-white" data-section="pricing" id="pricing">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2
+      class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-14"
+      data-field="title"
+    >
+      {data.title}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+      {data.plans.map((plan) => (
+        <div
+          class={`rounded-2xl p-8 flex flex-col gap-6 transition-all duration-200 ${
+            plan.featured
+              ? 'shadow-2xl scale-105 ring-2'
+              : 'shadow-sm hover:shadow-md border border-gray-100'
+          }`}
+          style={plan.featured ? `ring-color: ${primaryColor}; background-color: ${primaryColor}` : ''}
+        >
+          <div>
+            <h3
+              class={`text-xl font-bold mb-1 ${plan.featured ? 'text-white' : 'text-gray-900'}`}
+              data-field="planName"
+            >
+              {plan.name}
+            </h3>
+            <p
+              class={`text-sm ${plan.featured ? 'text-white/80' : 'text-gray-500'}`}
+              data-field="planDescription"
+            >
+              {plan.description}
+            </p>
+          </div>
+
+          <div class="flex items-end gap-1">
+            <span
+              class={`text-5xl font-extrabold ${plan.featured ? 'text-white' : 'text-gray-900'}`}
+              data-field="planPrice"
+            >
+              ${plan.price}
+            </span>
+            <span
+              class={`text-sm mb-2 ${plan.featured ? 'text-white/70' : 'text-gray-400'}`}
+            >
+              /{plan.period}
+            </span>
+          </div>
+
+          <ul class="flex flex-col gap-3">
+            {plan.features.map((feature) => (
+              <li
+                class={`flex items-center gap-2 text-sm ${plan.featured ? 'text-white/90' : 'text-gray-600'}`}
+              >
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={plan.ctaHref}
+            class={`mt-auto text-center py-3 px-6 rounded-full font-semibold text-sm transition-all duration-200 ${
+              plan.featured
+                ? 'bg-white hover:bg-gray-50'
+                : 'hover:opacity-90 text-white'
+            }`}
+            style={plan.featured ? `color: ${primaryColor}` : `background-color: ${primaryColor}`}
+            data-field="planCta"
+          >
+            {plan.ctaText}
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

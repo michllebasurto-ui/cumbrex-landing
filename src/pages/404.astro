@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout pageTitle="404 — Página no encontrada">
+  <div class="min-h-screen flex flex-col items-center justify-center bg-gray-50 text-center px-4">
+    <div class="max-w-md">
+      <h1 class="text-9xl font-extrabold text-blue-500 mb-4">404</h1>
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Página no encontrada</h2>
+      <p class="text-gray-600 mb-8">
+        Lo sentimos, la página que buscas no existe o el sitio no está disponible.
+      </p>
+      <a
+        href="/"
+        class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-full font-semibold transition-colors"
+      >
+        Volver al inicio
+      </a>
+    </div>
+  </div>
+</BaseLayout>

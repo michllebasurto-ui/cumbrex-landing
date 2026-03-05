@@ -1,0 +1,64 @@
+---
+import type { HeroData } from '../lib/types';
+
+interface Props {
+  data: HeroData;
+  primaryColor?: string;
+  variant?: 'default' | 'gradient' | 'minimal' | 'dark';
+}
+
+const { data, primaryColor = 'var(--color-primary)', variant = 'default' } = Astro.props;
+
+const bgStyle =
+  variant === 'gradient'
+    ? `background: linear-gradient(135deg, ${primaryColor} 0%, var(--color-secondary) 100%)`
+    : variant === 'dark'
+    ? 'background: #0f172a'
+    : variant === 'minimal'
+    ? 'background: #ffffff'
+    : `background-color: ${primaryColor}`;
+
+const textClass = variant === 'minimal' ? 'text-gray-900' : 'text-white';
+---
+
+<section
+  class="relative py-24 md:py-36 overflow-hidden"
+  style={bgStyle}
+  data-section="hero"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    {data.backgroundImage && (
+      <div
+        class="absolute inset-0 bg-cover bg-center opacity-20"
+        style={`background-image: url('${data.backgroundImage}')`}
+        aria-hidden="true"
+      />
+    )}
+    <div class="relative">
+      <h1
+        class={`text-4xl md:text-6xl font-extrabold mb-6 ${textClass}`}
+        data-field="title"
+      >
+        {data.title}
+      </h1>
+      <p
+        class={`text-lg md:text-2xl mb-10 max-w-3xl mx-auto ${variant === 'minimal' ? 'text-gray-600' : 'text-white/90'}`}
+        data-field="subtitle"
+      >
+        {data.subtitle}
+      </p>
+      <a
+        href={data.ctaHref}
+        class={`inline-block px-8 py-4 rounded-full font-semibold text-lg transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5 ${
+          variant === 'minimal'
+            ? 'bg-gray-900 text-white hover:bg-gray-700'
+            : 'bg-white hover:bg-gray-50'
+        }`}
+        style={variant === 'minimal' ? '' : `color: ${primaryColor}`}
+        data-field="ctaText"
+      >
+        {data.ctaText}
+      </a>
+    </div>
+  </div>
+</section>

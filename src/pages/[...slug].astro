@@ -1,0 +1,31 @@
+---
+import type { TenantConfig } from '../lib/types';
+import type { TemplateId } from '../lib/types';
+
+// Dynamic import of templates
+const templates: Record<TemplateId, () => Promise<{ default: unknown }>> = {
+  default: () => import('../templates/default/Index.astro'),
+  premium: () => import('../templates/premium/Index.astro'),
+  minimal: () => import('../templates/minimal/Index.astro'),
+  legal: () => import('../templates/legal/Index.astro'),
+};
+
+const tenant = Astro.locals.tenant as TenantConfig | null;
+
+// No tenant → redirect to main landing index
+if (!tenant) {
+  const subdomain = Astro.locals.subdomain;
+  if (subdomain) {
+    return new Response(null, {
+      status: 404,
+      headers: { 'Content-Type': 'text/html' },
+    });
+  }
+  return Astro.redirect('/');
+}
+
+const templateId: TemplateId = tenant.templateId in templates ? tenant.templateId : 'default';
+const { default: TemplateComponent } = await templates[templateId]();
+---
+
+<TemplateComponent tenant={tenant} />
